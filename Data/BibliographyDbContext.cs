@@ -1,10 +1,11 @@
 using BibliographyGenerationApp.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BibliographyGenerationApp.Data;
 
-public class BibliographyDbContext : DbContext
+public class BibliographyDbContext : IdentityDbContext
 {
     public BibliographyDbContext(DbContextOptions<BibliographyDbContext> options)
         : base(options)
@@ -16,6 +17,7 @@ public class BibliographyDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<DepositOrder>(entity =>
         {
             entity.ToTable("DepositOrderInfo");

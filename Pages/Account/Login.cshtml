@@ -1,11 +1,11 @@
-﻿@page "mypage"
+﻿@page "/login"
 @model BibliographyGenerationApp.Pages.Account.LoginModel
 @{
 }
-<form>
+<form method="post">
     <label for="UserName"> Username:</label><br>
-    <input type="text" id="UserName" name="UserName" value="John"><br>
+    <input asp-for="LoginDto.UserName" type="text" id="UserName" name="UserName" value="John"><br>
     <label for="Password">Password:</label><br>
-    <input type="password" id="Password" name="Password" value="Doe"><br><br>
+    <input asp-for="LoginDto.Password" type="password" id="Password" name="Password" value="Doe"><br><br>
     <input type="submit" value="Submit">
 </form>

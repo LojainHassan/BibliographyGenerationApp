@@ -1,6 +1,7 @@
 using BibliographyGenerationApp.Contracts;
 using BibliographyGenerationApp.Data;
 using BibliographyGenerationApp.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,13 @@ builder.Services.AddDbContext<BibliographyDbContext>(options =>
 
 builder.Services.AddScoped<IDepositOrderService, DepositOrderService>();
 builder.Services.AddScoped<IDepositOrderBookService, DepositOrderToBookService>();
+
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+})
+.AddEntityFrameworkStores<BibliographyDbContext>()
+.AddDefaultTokenProviders();
 
 // Add services to the container.
 builder.Services.AddRazorPages();
@@ -33,6 +41,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseRouting();
+app.UseAuthentication();
 
 app.UseAuthorization();
 
