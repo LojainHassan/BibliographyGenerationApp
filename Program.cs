@@ -1,6 +1,8 @@
 using BibliographyGenerationApp.Contracts;
+using BibliographyGenerationApp.Contracts.Account;
 using BibliographyGenerationApp.Data;
 using BibliographyGenerationApp.Services;
+using BibliographyGenerationApp.Services.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,14 +16,17 @@ builder.Services.AddDbContext<BibliographyDbContext>(options =>
 
 builder.Services.AddScoped<IDepositOrderService, DepositOrderService>();
 builder.Services.AddScoped<IDepositOrderBookService, DepositOrderToBookService>();
-
+builder.Services.AddScoped<IIdentityService, IdentityService>();
 builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
 {
     options.User.RequireUniqueEmail = true;
 })
 .AddEntityFrameworkStores<BibliographyDbContext>()
 .AddDefaultTokenProviders();
-
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.User.RequireUniqueEmail = true;
+});
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddAutoMapper(cfg =>
